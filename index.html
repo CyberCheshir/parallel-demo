@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Задачи команды</title>
+  <style>
+    body { margin: 8vh auto; max-width: 620px; padding: 20px; font: 16px/1.6 system-ui; color: #202331; background:#f6f7fa }
+    ul { list-style:none; padding:0 }
+    li { padding:18px; border-bottom:1px solid #e4e6ed; background:white }
+    small { color:#6945df; font-weight:600 }
+  </style>
+  <small>УЧЕБНЫЙ ПРОЕКТ · 0.1.0</small>
+  <h1>Задачи команды</h1>
+  <ul id="tasks"></ul>
+  <script type="module">
+    const list = document.querySelector('#tasks')
+    const tasks = await (await fetch('/api/tasks')).json()
+    for (const task of tasks) {
+      const row = document.createElement('li')
+      row.textContent = (task.done ? '✓ ' : '○ ') + task.title
+      list.append(row)
+    }
+  </script>
+</html>
